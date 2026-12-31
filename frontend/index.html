@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // A page opened while a new version goes live can ask for a script the server does not have yet, and the
+      // browser keeps that "not found" (assets are cached for a year). Fetch it again and reload, 3 times at most.
+      addEventListener('error', function (e) {
+        var s = e.target, n = 3;
+        if (!s || s.tagName !== 'SCRIPT' || String(s.src).indexOf('/assets/') < 0) return;
+        try { n = +sessionStorage.getItem('jj_asset_retry') || 0; sessionStorage.setItem('jj_asset_retry', String(n + 1)); } catch (x) { /* storage blocked */ }
+        if (n < 3) setTimeout(function () {
+          fetch(s.src, { cache: 'reload' }).catch(function () {}).then(function () { location.reload(); });
+        }, 1500 * (n + 1));
+      }, true);
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#061922" />
+    <title>Jaljeevika · Water Body Intelligence Platform</title>
+    <link rel="icon" type="image/png" href="/favicon-64.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Hind:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

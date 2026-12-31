@@ -1,0 +1,16 @@
+data/
+reports/
+sample_data/
+tools/
+docs/
+backend/tests/
+frontend/node_modules/
+**/__pycache__/
+.env
+*.log
+.env*
+!.env.example
+# test data and local tooling: not needed online
+frontend/src/**/__fixtures__/
+.claude/
+.pytest_cache/

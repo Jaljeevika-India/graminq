@@ -1,0 +1,25 @@
+# settings with passwords and keys: never commit (only the example is shared)
+.env
+.env.*
+.env*
+!.env.example
+
+# data and generated reports
+data/
+reports/
+# survey forms can hold personal data: never share them (git or Hivecode room)
+sample_data/*.xlsx
+
+# dependencies, builds, caches
+node_modules/
+frontend/dist/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tsbuildinfo
+*.log
+
+# deployment and editor files
+.vercel
+.claude/

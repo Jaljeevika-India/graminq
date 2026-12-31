@@ -1,0 +1,6 @@
+[
+  { "url": "https://jaljeevika-gis.vercel.app", "label": "Jaljeevika",
+    "states": [{ "id": 1, "name": "Bihar" }, { "id": 20000001, "name": "Telangana" },
+               { "id": 10000001, "name": "Maharashtra" }, { "id": 60000001, "name": "Andhra Pradesh" },
+               { "id": 70000001, "name": "West Bengal" }, { "id": 30000001, "name": "Madhya Pradesh" }] }
+]
